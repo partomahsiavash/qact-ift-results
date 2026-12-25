@@ -8,7 +8,7 @@
 
 Can the early segment of a pendant-drop recording help forecast a later measurement window? This research examines early-time trajectory information, measurement-quality features, point forecasting and trajectory-level prediction intervals across **GO, TiO₂ and GO–TiO₂** nanofluids.
 
-This repository contains the complete supplied Python source code, research method, all ten result figures and the QACT_Results.xlsx evaluation workbook. The original experimental input archive is not included. The workbook contains derived recording-level summaries, observed targets, predictions and evaluation outputs.
+This repository contains the complete supplied Python source code, research method and all ten result figures. The original experimental input archive and the recording-level evaluation workbook are not distributed here.
 
 ## At a glance
 
@@ -99,7 +99,6 @@ The input archive must preserve paths such as `ift/Go/0.0001/ift_results_2026062
 | [plots.py](plots.py) | Evaluation plot generation |
 | [RESEARCH_METHOD.md](RESEARCH_METHOD.md) | Supplied detailed research method and numerical findings |
 | [requirements.txt](requirements.txt) | Python package dependencies |
-| [QACT_Results.xlsx](results/QACT_Results.xlsx) | Complete supplied evaluation workbook, including derived run-level outputs |
 | [Results folder](results/) | All ten supplied JPG result figures |
 | [Research poster](assets/qact-poster.png) | Cover artwork with partonia.siavash attribution |
 
