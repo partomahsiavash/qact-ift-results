@@ -71,10 +71,6 @@ This public repository presents the research summary and evaluation results. Ori
 
 Numerical findings were extracted from Main_Metrics, All_Metrics and Calibration in the supplied QACT_Results.xlsx. The original workbook remains outside this public repository.
 
-## خلاصه فارسی
-
-در این کار، پیش‌بینی مقادیر دیرهنگام کشش قطره آویزان با استفاده از بخش ابتدایی ثبت آزمایش بررسی شده است. ارزیابی روی ۱۷ ثبت از سه خانواده GO، TiO₂ و GO–TiO₂ انجام شده و مدل‌های پایه، ویژگی‌های زمانی و شاخص‌های کیفیت اندازه‌گیری مقایسه شده‌اند. در آزمون اصلی با ورودی ۶۰ ثانیه، Extra Trees کمترین MAE را با مقدار ۳٫۴۳۹ میلی‌نیوتن بر متر داشته است. بازه‌های QACT در تنظیم صدک ۰٫۹۰، کل پنجره هدف را برای ۱۶ ثبت از ۱۷ ثبت پوشش داده‌اند. این مخزن فقط خلاصه و نتایج پژوهش را ارائه می‌کند و شامل داده‌های اصلی آزمایش نیست.
-
 ---
 
 Research portfolio: **partonia.siavash**
