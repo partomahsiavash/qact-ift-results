@@ -1,32 +1,36 @@
-# QACT IFT · Research Results
+<p align="center"><img src="assets/qact-poster.png" alt="QACT IFT — Quality-Aware Tension Forecasting — partonia.siavash" width="100%"></p>
+
+# QACT IFT · Code & Research Results
 
 **Quality-Aware Probabilistic Forecasting of Late-Time Pendant-Drop Tension in Graphene Oxide and Titanium Dioxide Nanofluids**
 
-**Siavash Partonia · partonia.siavash**
+**Siavash Partonia · `partonia.siavash`**
 
-This study examines whether early pendant-drop measurements can forecast a later recording window. It compares temporal features, quality-aware modeling and trajectory-level prediction intervals across GO, TiO₂ and GO–TiO₂ nanofluids.
+Can the early segment of a pendant-drop recording help forecast a later measurement window? This research examines early-time trajectory information, measurement-quality features, point forecasting and trajectory-level prediction intervals across **GO, TiO₂ and GO–TiO₂** nanofluids.
 
-## Study design
+This repository contains the complete supplied Python source code, research method, all ten result figures and the QACT_Results.xlsx evaluation workbook. The original experimental input archive is not included. The workbook contains derived recording-level summaries, observed targets, predictions and evaluation outputs.
 
-| Component | Description |
+## At a glance
+
+| Study component | Description |
 | --- | --- |
 | Evaluation units | 17 recordings: 6 GO, 6 TiO₂, 5 GO–TiO₂ |
-| Primary input | First 60 seconds of each available recording |
-| Targets | Median tension in 120–130, 130–140 and 140–150 s blocks |
-| Primary validation | Nested leave-one-recording-out |
+| Primary observation window | First 60 seconds of each available recording |
+| Forecast targets | Median tension in three 10-second blocks: 120–130, 130–140 and 140–150 s |
+| Main evaluation | Nested leave-one-recording-out |
 | Transfer stress test | Leave-one-material-family-out |
+| Strongest primary point predictor | Extra Trees: MAE **3.439 mN/m** |
+| QACT trajectory intervals | **16/17** whole-window coverage at the 0.90 quantile setting; mean width **19.91 mN/m** |
 
-## Method
+## Approach
 
-QACT combines quality-weighted early-bin medians, trajectory shape and quality-control summaries. Within-bin edge-confidence and symmetry ranks determine weights with a floor of 0.35. Medians of the final three early bins supply a persistence anchor. A shared Matérn-kernel residual predictor has separate coefficient vectors for the three target blocks.
+The QACT specification combines quality-weighted early-bin medians, trajectory shape and quality-control summaries. A persistence anchor and a shared Matérn-kernel residual predictor produce three future-block predictions. Jackknife+-style calibration evaluates prediction bands for the entire three-block window. Baselines and ablations distinguish formulation information, temporal features and quality weighting.
 
-Training-fold medians and IQRs support a bounded logistic feature transformation. Preprocessing and setting selection remain inside each training split. Complete recordings are held out; frames from the same recording are not randomly divided between training and testing.
+Settings and feature scaling are fitted within the training folds. Different recordings are held out as complete units, rather than splitting frames from the same recording between training and testing.
 
-Jackknife+-style calibration uses the largest error across the three horizons as a trajectory score. Whole-window coverage, point coverage and width are evaluated separately. Exchangeability and model stability matter for portability.
+## Main benchmark
 
-## Primary benchmark
-
-60-second input; 17 held-out recordings. Lower MAE and RMSE are better. Units are those reported in the supplied evaluation workbook.
+First 60 seconds as input; 17 held-out recordings. Lower MAE and RMSE are better. Values are rounded from the supplied evaluation workbook, in its reported units.
 
 | Model | MAE (mN/m) | RMSE (mN/m) |
 | --- | ---: | ---: |
@@ -42,34 +46,77 @@ Jackknife+-style calibration uses the largest error across the three horizons as
 | Mean | 5.828 | 8.000 |
 | Formulation GP | 6.860 | 9.150 |
 
-**Extra Trees achieved the lowest primary point error.** Quality weighting alone also outperformed the full QACT specification. Explicit quality covariates did not improve point forecasting in this archive.
+**Extra Trees achieved the lowest primary point error.** Quality weighting alone (Weighted trajectory GP) also outperformed the full QACT specification. Adding explicit quality covariates did not improve point forecasting in this archive.
 
-## Uncertainty and material-family transfer
+![Learning curve and 60-second benchmark](results/04_learning_curve_and_benchmark.jpg)
+
+## Uncertainty and transfer
 
 | Result | Extra Trees | QACT | Persistence |
 | --- | ---: | ---: | ---: |
 | Family-out MAE (mN/m), 60 s input | 2.949 | 3.399 | 3.753 |
-| Whole-window coverage at 0.90 quantile setting | Not evaluated here | 16/17 (94.1%) | 16/17 (94.1%) |
+| Whole-window coverage, 0.90 quantile setting | Not evaluated here | 16/17 (94.1%) | 16/17 (94.1%) |
 | Mean interval width (mN/m), same setting | Not evaluated here | 19.91 | 21.31 |
 
-QACT attained the same empirical whole-window coverage as persistence, with narrower mean intervals at this setting. This does not establish guaranteed coverage for new experiments.
+The two interval procedures attained the same empirical whole-window coverage at this setting, with QACT producing narrower mean bands. These empirical results do not establish guaranteed coverage on new experiments.
 
-The 30-second persistence procedure achieved an MAE of **2.845 mN/m**. Longer observation windows were not uniformly better, emphasizing the importance of window sensitivity and simple baselines.
+![Calibration and width-based retention](results/06_calibration_and_retention.jpg)
 
-## Interpretation limits
+## Observation-window sensitivity
 
-- These 17 recordings are not an independent external validation set and should not be equated with 17 independent preparations.
-- Material family is partly confounded with acquisition date or batch; transfer results do not isolate chemistry effects.
-- Time starts at the first accepted frame in each available recording, not a verified common physical droplet age.
-- The target is a late-window measurement, not validated equilibrium tension. Continuous-phase identity and concentration units need laboratory verification.
-- Width-based retention is retrospective and is not a validated laboratory stopping rule.
-- Findings are reported from supplied research outputs; no experiments or model fitting were rerun for this showcase.
+The 30-second persistence procedure achieved an MAE of **2.845 mN/m**, below the reported primary 60-second methods. A longer observation window was therefore not uniformly better. Window choice and simple baselines remain central to interpretation.
 
-## Data availability and provenance
+![Loss comparison and prefix sensitivity](results/05_loss_and_prefix_sensitivity.jpg)
 
-This public repository presents the research summary and evaluation results. Original experimental inputs, recording-level workbooks, trained models and executable source code are not included.
+![Family transfer and paired errors](results/09_family_transfer_and_paired_errors.jpg)
 
-Numerical findings were extracted from Main_Metrics, All_Metrics and Calibration in the supplied QACT_Results.xlsx. The original workbook remains outside this public repository.
+## Scope and limitations
+
+- The archive contains 17 recordings and no independent external validation set. Recording count should not be read as a count of independent preparations.
+- Material family is partly confounded with acquisition date or batch; family-out results do not isolate chemistry effects.
+- Time is measured from the first accepted frame in each available recording, not from a verified common physical droplet age.
+- Targets are late-window measurements, not validated equilibrium tensions. Phase identity and concentration units require laboratory documentation; the title retains the neutral term *pendant-drop tension*.
+- Width-based retention is a retrospective analysis and is not a validated laboratory stopping rule.
+- Results are reported from the uploaded study outputs; no experiments or model fitting were rerun for this showcase.
+
+## Code and reproduction
+
+Python 3.12 is the reference version stated in the supplied package. Install dependencies and supply the original experimental archive separately:
+
+```bash
+python -m pip install -r requirements.txt
+python run.py --input path/to/ift.zip --output reproduced_results
+```
+
+The input archive must preserve paths such as `ift/Go/0.0001/ift_results_20260623_164107.csv`. The input archive is not distributed here. Dependency versions were not pinned in the supplied package; the requirements file lists packages imported by the code.
+
+## Repository contents
+
+| File | Purpose |
+| --- | --- |
+| [model.py](model.py) | Data audit, aggregation, model fitting, evaluation and diagnostics |
+| [run.py](run.py) | Pipeline entry point and evaluation workbook generation |
+| [plots.py](plots.py) | Evaluation plot generation |
+| [RESEARCH_METHOD.md](RESEARCH_METHOD.md) | Supplied detailed research method and numerical findings |
+| [requirements.txt](requirements.txt) | Python package dependencies |
+| [QACT_Results.xlsx](results/QACT_Results.xlsx) | Complete supplied evaluation workbook, including derived run-level outputs |
+| [Results folder](results/) | All ten supplied JPG result figures |
+| [Research poster](assets/qact-poster.png) | Cover artwork with partonia.siavash attribution |
+
+## Complete results gallery
+
+1. [Recorded time series](results/01_recorded_time_series.jpg)
+2. [Boxplot and histogram](results/02_boxplot_histogram.jpg)
+3. [Training, validation and test](results/03_training_validation_test.jpg)
+4. [Learning curve and benchmark](results/04_learning_curve_and_benchmark.jpg)
+5. [Loss and prefix sensitivity](results/05_loss_and_prefix_sensitivity.jpg)
+6. [Calibration and retention](results/06_calibration_and_retention.jpg)
+7. [Probabilistic forecast fan](results/07_probabilistic_forecast_fan.jpg)
+8. [Shapley beeswarm and waterfall](results/08_shapley_beeswarm_and_waterfall.jpg)
+9. [Family transfer and paired errors](results/09_family_transfer_and_paired_errors.jpg)
+10. [Hierarchical trajectory heatmap](results/10_hierarchical_trajectory_heatmap.jpg)
+
+The poster is AI-generated conceptual artwork. All numerical findings and evaluation plots come from the supplied research outputs. Source code is included as supplied. Static parsing was checked; the complete experiment pipeline was not rerun without its separate input archive.
 
 ---
 
